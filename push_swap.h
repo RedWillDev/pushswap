@@ -16,7 +16,6 @@
 # define EPS 0.1f
 
 # include <unistd.h>
-# include <stdio.h>
 # include <limits.h>
 # include "libft/libft.h"
 
@@ -62,15 +61,10 @@ int			checkargument(char *av);
 t_stack		*create_stack(char *av, t_stack **stack);
 char		*normalize_args(int ac, char **av, int flagged);
 void		free_stack(t_stack **stack);
-int			ft_wordcount(char const *s, char c);
 double		sqr_ntrph(int sqr);
 t_stack		*ft_lstnew(int value);
-void		ft_lstadd_front(t_stack **lst, t_stack *new);
 int			ft_lstsize(t_stack *lst);
 t_stack		*ft_lstlast(t_stack *lst);
 void		ft_lstadd_back(t_stack **stack, t_stack *new);
-void		ft_lstdelone(t_stack *lst, void (*del)(int));
-void		ft_lstclear(t_stack **lst, void (*del)(int));
-void		ft_lstiter(t_stack *lst, void (*f)(int));
 
 #endif

@@ -13,22 +13,10 @@
 #include "push_swap.h"
 #include <limits.h>
 
-t_strategy	strat_selector(char *av)
-{
-	if (!ft_strncmp(av, "--adaptive", 11))
-		return (STRAT_ADAPTIVE);
-	else if (!ft_strncmp(av, "--medium", 9))
-		return (STRAT_MEDIUM);
-	else if (!ft_strncmp(av, "--complex", 10))
-		return (STRAT_COMPLEX);
-	else if (!ft_strncmp(av, "--simple", 9))
-		return (STRAT_SIMPLE);
-	return (STRAT_ADAPTIVE);
-}
-
 static int	check_overflow_and_dup(t_stack *stack, char *str)
 {
 	long	res;
+	long	limit;
 	int		sign;
 	int		i;
 
@@ -38,11 +26,14 @@ static int	check_overflow_and_dup(t_stack *stack, char *str)
 	if (str[i] == '-' || str[i] == '+')
 		if (str[i++] == '-')
 			sign = -1;
+	limit = INT_MAX;
+	if (sign < 0)
+		limit = (long)INT_MAX + 1;
 	while (str[i])
 	{
-		res = (res * 10) + (str[i++] - '0');
-		if ((res * sign) > INT_MAX || (res * sign) < INT_MIN)
+		if (res > (limit - (str[i] - '0')) / 10)
 			return (0);
+		res = (res * 10) + (str[i++] - '0');
 	}
 	while (stack)
 	{
@@ -56,18 +47,26 @@ static int	check_overflow_and_dup(t_stack *stack, char *str)
 int	checkargument(char *av)
 {
 	size_t	j;
+	int		digit;
 
 	if (!av || !av[0])
 		return (0);
 	j = 0;
 	while (av[j])
 	{
-		if ((av[j] == '+' || av[j] == '-')
-			&& (j == 0 || av[j - 1] == ' ') && ft_isdigit(av[j + 1]))
+		while (av[j] == ' ')
 			j++;
-		else if (ft_isdigit(av[j]) || av[j] == ' ')
+		if (!av[j])
+			break ;
+		if (av[j] == '+' || av[j] == '-')
 			j++;
-		else
+		digit = 0;
+		while (ft_isdigit(av[j]))
+		{
+			digit = 1;
+			j++;
+		}
+		if (!digit || (av[j] && av[j] != ' '))
 			return (0);
 	}
 	return (ft_wordcount(av, ' '));

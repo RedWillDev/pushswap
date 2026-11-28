@@ -68,6 +68,12 @@ int	main(int ac, char **av)
 		return (print_error(args, &stacka));
 	free(args);
 	normalize(stacka);
+	if (opt[0] == STRAT_SIMPLE)
+		o2n(&stacka, &stackb);
+	else if (opt[0] == STRAT_MEDIUM)
+		return (print_error(NULL, &stacka));
+	else
+		radix_sort(&stacka, &stackb);
 	free_stack(&stacka);
 	free_stack(&stackb);
 	return (0);
