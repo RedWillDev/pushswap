@@ -6,7 +6,7 @@
 /*   By: redazzou <redazzou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 14:28:25 by julasne           #+#    #+#             */
-/*   Updated: 2026/11/29 14:29:50 by redazzou         ###   ########.fr       */
+/*   Updated: 2026/11/29 14:32:35 by redazzou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,4 +69,5 @@ void		ft_lstadd_back(t_stack **stack, t_stack *new);
 void		push_back_to_a(t_stack **a, t_stack **b);
 int			get_max_pos(t_stack *b);
 void		push_chunks_to_b(t_stack **a, t_stack **b);
+void		medium_sort(t_stack **a, t_stack **b);
 #endif
