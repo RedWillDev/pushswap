@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   strategy.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/26 20:09:54 by julasne           #+#    #+#             */
+/*   Updated: 2026/11/29 15:55:12 by marvin           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 t_strategy	strat_selector(char *av)
@@ -16,7 +28,7 @@ t_strategy	strat_selector(char *av)
 int	valid_strat(char *arg)
 {
 	return (!ft_strncmp(arg, "--adaptive", 11)
-	|| !ft_strncmp(arg, "--medium", 9)
-	|| !ft_strncmp(arg, "--complex", 10)
-	|| !ft_strncmp(arg, "--simple", 9));
+		|| !ft_strncmp(arg, "--medium", 9)
+		|| !ft_strncmp(arg, "--complex", 10)
+		|| !ft_strncmp(arg, "--simple", 9));
 }
