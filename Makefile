@@ -1,11 +1,22 @@
 NAME = push_swap
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -I.
 RM = rm -f
 
-SRC = chunking.c cleanup.c o2n.c parsing.c strategy.c push.c \
-	reverse_rotate.c rotate.c swap.c radixsort.c main.c
+SRC = main.c \
+	cleanup.c \
+	srcs/piles/push.c \
+	srcs/piles/swap.c \
+	srcs/piles/reverse_rotate.c \
+	srcs/piles/rotate.c \
+	srcs/algos/o2n.c \
+	srcs/algos/radixsort.c \
+	srcs/algos/medium/medium.c \
+	srcs/algos/medium/chunking.c \
+	srcs/parsing/parsing.c \
+	srcs/parsing/process_args.c \
+	srcs/parsing/strategy.c
 
 OBJ = $(SRC:.c=.o)
 LIBFT = libft/libft.a

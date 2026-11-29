@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: redazzou <redazzou@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 14:28:25 by julasne           #+#    #+#             */
-/*   Updated: 2026/11/29 14:32:35 by redazzou         ###   ########.fr       */
+/*   Updated: 2026/11/29 16:06:20 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ int			checkargument(char *av);
 t_stack		*create_stack(char *av, t_stack **stack);
 char		*normalize_args(int ac, char **av, int flagged);
 void		free_stack(t_stack **stack);
-double		sqr_ntrph(int sqr);
+int			sqr_ntrph(int sqr);
 t_stack		*ft_lstnew(int value);
 int			ft_lstsize(t_stack *lst);
 t_stack		*ft_lstlast(t_stack *lst);

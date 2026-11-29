@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: redazzou <redazzou@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 20:09:54 by julasne           #+#    #+#             */
-/*   Updated: 2026/11/29 14:33:25 by redazzou         ###   ########.fr       */
+/*   Updated: 2026/11/29 16:02:37 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ int	main(int ac, char **av)
 	if (opt[0] == STRAT_SIMPLE)
 		o2n(&stacka, &stackb);
 	else if (opt[0] == STRAT_MEDIUM)
-		medium_sort(stacka, stackb);
+		medium_sort(&stacka, &stackb);
 	else
 		radix_sort(&stacka, &stackb);
 	free_stack(&stacka);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: redazzou <redazzou@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 19:58:25 by julasne           #+#    #+#             */
-/*   Updated: 2026/11/28 16:29:11 by redazzou         ###   ########.fr       */
+/*   Updated: 2026/11/29 16:13:02 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ int	checkargument(char *av)
 		if (!digit || (av[j] && av[j] != ' '))
 			return (0);
 	}
-	return (ft_wordcount(av, ' '));
+	return (ft_count_words(av, ' '));
 }
 
 static void	free_split(char **buffer)

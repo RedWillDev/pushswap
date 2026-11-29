@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 20:10:41 by julasne           #+#    #+#             */
-/*   Updated: 2026/11/29 15:54:03 by marvin           ###   ########.fr       */
+/*   Updated: 2026/11/29 16:08:52 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,7 @@ void	push_back_to_a(t_stack **a, t_stack **b)
 	int	size_b;
 	int	max_pos;
 
-	size_b = stack_size(*b);
+	size_b = ft_lstsize(*b);
 	while (*b)
 	{
 		max_pos = get_max_pos(*b);
