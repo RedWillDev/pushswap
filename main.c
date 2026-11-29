@@ -6,7 +6,7 @@
 /*   By: redazzou <redazzou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 20:09:54 by julasne           #+#    #+#             */
-/*   Updated: 2026/11/28 18:05:05 by redazzou         ###   ########.fr       */
+/*   Updated: 2026/11/29 14:28:07 by redazzou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ int	main(int ac, char **av)
 	if (opt[0] == STRAT_SIMPLE)
 		o2n(&stacka, &stackb);
 	else if (opt[0] == STRAT_MEDIUM)
-		return (print_error(NULL, &stacka));
+		return ((NULL, &stacka));
 	else
 		radix_sort(&stacka, &stackb);
 	free_stack(&stacka);

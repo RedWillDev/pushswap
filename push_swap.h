@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: julasne <julasne@student.42.fr>            +#+  +:+       +#+        */
+/*   By: redazzou <redazzou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 14:28:25 by julasne           #+#    #+#             */
-/*   Updated: 2026/11/28 16:59:00 by julasne          ###   ########.fr       */
+/*   Updated: 2026/11/29 14:29:50 by redazzou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,5 +66,7 @@ t_stack		*ft_lstnew(int value);
 int			ft_lstsize(t_stack *lst);
 t_stack		*ft_lstlast(t_stack *lst);
 void		ft_lstadd_back(t_stack **stack, t_stack *new);
-
+void		push_back_to_a(t_stack **a, t_stack **b);
+int			get_max_pos(t_stack *b);
+void		push_chunks_to_b(t_stack **a, t_stack **b);
 #endif
