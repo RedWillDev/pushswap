@@ -37,12 +37,14 @@ void	rra(t_stack **stack)
 {
 	rrbase(stack);
 	write(1, "rra\n", 4);
+	count_op(OP_RRA);
 }
 
 void	rrb(t_stack **stack)
 {
 	rrbase(stack);
 	write(1, "rrb\n", 4);
+	count_op(OP_RRB);
 }
 
 void	rrr(t_stack **stacka, t_stack **stackb)
@@ -50,4 +52,5 @@ void	rrr(t_stack **stacka, t_stack **stackb)
 	rrbase(stacka);
 	rrbase(stackb);
 	write(1, "rrr\n", 4);
+	count_op(OP_RRR);
 }

@@ -29,10 +29,12 @@ void	pa(t_stack	**stacka, t_stack **stackb)
 {
 	p(stacka, stackb);
 	write(1, "pa\n", 3);
+	count_op(OP_PA);
 }
 
 void	pb(t_stack	**stackb, t_stack **stacka)
 {
 	p(stackb, stacka);
 	write(1, "pb\n", 3);
+	count_op(OP_PB);
 }

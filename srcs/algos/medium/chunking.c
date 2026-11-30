@@ -31,7 +31,7 @@ int	sqr_ntrph(int sqr)
 		xn = (x + a / x) / 2;
 		erreur = xn - x;
 		if (erreur < 0)
-			erreur -= erreur;
+			erreur = -erreur;
 		x = xn;
 	}
 	if ((int)x * (int)x < sqr)
@@ -50,13 +50,13 @@ void	push_chunks_to_b(t_stack **a, t_stack **b)
 	{
 		if ((*a)->index <= i)
 		{
-			pb(a, b);
+			pb(b, a);
 			rb(b);
 			i++;
 		}
 		else if ((*a)->index <= i + chunk_size)
 		{
-			pb(a, b);
+			pb(b, a);
 			i++;
 		}
 		else
