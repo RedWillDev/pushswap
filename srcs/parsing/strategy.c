@@ -25,6 +25,17 @@ t_strategy	strat_selector(char *av)
 	return (STRAT_ADAPTIVE);
 }
 
+int	select_strategy(t_stack *stacka, int strat, double disorder)
+{
+	if (strat != STRAT_ADAPTIVE)
+		return (strat);
+	if (ft_lstsize(stacka) < 10 || disorder < 0.2)
+		return (STRAT_SIMPLE);
+	if (disorder < 0.5)
+		return (STRAT_MEDIUM);
+	return (STRAT_COMPLEX);
+}
+
 int	valid_strat(char *arg)
 {
 	return (!ft_strncmp(arg, "--adaptive", 11)

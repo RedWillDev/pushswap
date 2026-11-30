@@ -32,12 +32,14 @@ void	sa(t_stack *stack)
 {
 	s(stack);
 	write(1, "sa\n", 3);
+	count_op(OP_SA);
 }
 
 void	sb(t_stack *stack)
 {
 	s(stack);
 	write(1, "sb\n", 3);
+	count_op(OP_SB);
 }
 
 void	ss(t_stack *stacka, t_stack *stackb)
@@ -45,4 +47,5 @@ void	ss(t_stack *stacka, t_stack *stackb)
 	s(stacka);
 	s(stackb);
 	write(1, "ss\n", 3);
+	count_op(OP_SS);
 }

@@ -14,6 +14,9 @@ SRC = main.c \
 	srcs/algos/radixsort.c \
 	srcs/algos/medium/medium.c \
 	srcs/algos/medium/chunking.c \
+	srcs/algos/adaptive.c \
+	srcs/bench/count.c \
+	srcs/bench/bench.c \
 	srcs/parsing/parsing.c \
 	srcs/parsing/process_args.c \
 	srcs/parsing/strategy.c

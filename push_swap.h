@@ -27,12 +27,21 @@ typedef enum e_strategy
 	STRAT_COMPLEX
 }	t_strategy;
 
-typedef struct s_stack
+typedef enum e_op
 {
-	int				value;
-	int				index;
-	struct s_stack	*next;
-}	t_stack;
+	OP_SA,
+	OP_SB,
+	OP_SS,
+	OP_PA,
+	OP_PB,
+	OP_RA,
+	OP_RB,
+	OP_RR,
+	OP_RRA,
+	OP_RRB,
+	OP_RRR,
+	OP_COUNT
+}	t_op;
 
 void		s(t_stack *stack);
 void		sa(t_stack *stack);
@@ -70,4 +79,11 @@ void		push_back_to_a(t_stack **a, t_stack **b);
 int			get_max_pos(t_stack *b);
 void		push_chunks_to_b(t_stack **a, t_stack **b);
 void		medium_sort(t_stack **a, t_stack **b);
+void		sort_three(t_stack **stacka);
+int			is_sorted(t_stack *stack);
+double		compute_disorder(t_stack *stack);
+int			select_strategy(t_stack *stacka, int strat, double disorder);
+int			*op_counts(void);
+void		count_op(t_op op);
+void		print_bench(double disorder, int strat, int used);
 #endif

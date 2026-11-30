@@ -46,6 +46,27 @@ static int	parse_options(int ac, char **av, int *strat, int *bench)
 	return (i - 1);
 }
 
+static void	sort_stack(t_stack **stacka, t_stack **stackb, int *opt)
+{
+	double	disorder;
+	int		used;
+
+	normalize(*stacka);
+	disorder = compute_disorder(*stacka);
+	used = select_strategy(*stacka, opt[0], disorder);
+	if (!is_sorted(*stacka))
+	{
+		if (used == STRAT_SIMPLE)
+			o2n(stacka, stackb);
+		else if (used == STRAT_MEDIUM)
+			medium_sort(stacka, stackb);
+		else
+			radix_sort(stacka, stackb);
+	}
+	if (opt[1])
+		print_bench(disorder, opt[0], used);
+}
+
 int	main(int ac, char **av)
 {
 	t_stack	*stacka;
@@ -67,13 +88,7 @@ int	main(int ac, char **av)
 	if (!args || !checkargument(args) || !create_stack(args, &stacka))
 		return (print_error(args, &stacka));
 	free(args);
-	normalize(stacka);
-	if (opt[0] == STRAT_SIMPLE)
-		o2n(&stacka, &stackb);
-	else if (opt[0] == STRAT_MEDIUM)
-		medium_sort(&stacka, &stackb);
-	else
-		radix_sort(&stacka, &stackb);
+	sort_stack(&stacka, &stackb, opt);
 	free_stack(&stacka);
 	free_stack(&stackb);
 	return (0);

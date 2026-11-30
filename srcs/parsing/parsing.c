@@ -13,14 +13,13 @@
 #include "push_swap.h"
 #include <limits.h>
 
-static int	check_overflow_and_dup(t_stack *stack, char *str)
+static int	check_overflow(char *str, long *res)
 {
-	long	res;
 	long	limit;
 	int		sign;
 	int		i;
 
-	res = 0;
+	*res = 0;
 	sign = 1;
 	i = 0;
 	if (str[i] == '-' || str[i] == '+')
@@ -31,13 +30,23 @@ static int	check_overflow_and_dup(t_stack *stack, char *str)
 		limit = (long)INT_MAX + 1;
 	while (str[i])
 	{
-		if (res > (limit - (str[i] - '0')) / 10)
+		if (*res > (limit - (str[i] - '0')) / 10)
 			return (0);
-		res = (res * 10) + (str[i++] - '0');
+		*res = (*res * 10) + (str[i++] - '0');
 	}
+	*res *= sign;
+	return (1);
+}
+
+static int	check_overflow_and_dup(t_stack *stack, char *str)
+{
+	long	res;
+
+	if (!check_overflow(str, &res))
+		return (0);
 	while (stack)
 	{
-		if (stack->value == (int)(res * sign))
+		if (stack->value == (int)res)
 			return (0);
 		stack = stack->next;
 	}
