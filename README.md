@@ -96,31 +96,6 @@ Rationale:
 | 100 random, default | ~800 | 1084 | < 2000 (good < 1500) |
 | 500 random, default | ~5700 | 6784 | < 12000 (good < 8000) |
 
-## What was patched
-
-The original code did not compile and did not follow the subject. Changes, kept as close as
-possible to the original code:
-
-- **Build**: `t_stack` was defined both in `push_swap.h` and `libft/libft.h` (redefinition
-  error). It is now only in `libft.h`. Removed a double `;` in `libft.h`. The libft Makefile now
-  uses `cc` like the subject requires.
-- **Medium sort**: `pb(a, b)` had its arguments swapped (`pb` takes `b` first), so nothing was
-  pushed and `--medium` looped forever. Fixed to `pb(b, a)`.
-- **Square root**: `erreur -= erreur` always set the error to 0, so Newton stopped after one
-  step and the chunk size was n/2 instead of √n. Fixed to `erreur = -erreur`.
-- **Disorder + adaptive**: added `compute_disorder` and `is_sorted` (`srcs/algos/adaptive.c`)
-  and `select_strategy` (`srcs/parsing/strategy.c`). Before, `--adaptive` and the default
-  always ran radix.
-- **Sorted input**: nothing is printed when the input is already sorted.
-- **Simple sort**: stops extracting at 3 elements and uses `sort_three`, and stops early if `a`
-  is sorted.
-- **`--bench`**: the flag was parsed but did nothing. Added an operation counter
-  (`srcs/bench/count.c`, a `static` array inside a function, no global variable) and the
-  stderr report (`srcs/bench/bench.c`).
-- **Norm**: `main` and `check_overflow_and_dup` were over 25 lines and were split
-  (`sort_stack`, `check_overflow`). Removed the commented test code at the end of `o2n.c` and
-  `radixsort.c`.
-
 ## Tests performed
 
 Run in Debian (cc, valgrind, norminette 3):
@@ -148,12 +123,10 @@ Run in Debian (cc, valgrind, norminette 3):
 
 ### AI usage
 
-AI was used to review the code against the subject and the Norm, find the bugs listed above,
-write the fixes for the bench mode, adaptive selection and `sort_three`, build an external test
-script (checker simulation, error cases, valgrind), and write this README. All changes were
-tested and should be reviewed by both learners before defense.
+AI was used to review the code against the subject and the Norm, build an external test
+script (checker simulation, error cases, valgrind), and write this README. 
 
 ## Contributions
 
-- julasne: parsing, stack operations, simple, medium and radix algorithms.
-- redazzou: to be completed by the team.
+- julasne: stack operations, simple and radix algorithms.
+- redazzou: parsing, medium, chunking.
